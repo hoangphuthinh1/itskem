@@ -1,0 +1,3436 @@
+/* =========================================================================
+   KÈM - DESIGN SYSTEM & EDITORIAL MOTION
+   Bo nhan dien: Navy #1E3A8A | Vang ho phach #F59E0B (khong dat chu tren vang)
+   Chu #0F172A | Nen sang #F8FAFC | Giay am #F4F4F2 | Toi bien tap #0C0D0D
+   ========================================================================= */
+
+:root {
+  --kem-navy: #1E3A8A;
+  --kem-navy-deep: #0E1A40;
+  --kem-navy-hover: #172E6E;
+  --kem-amber: #F59E0B;
+  --kem-amber-soft: #FEF3C7;
+  --kem-amber-text: #92400E;
+  --kem-ink: #0F172A;
+  --kem-ink-muted: #475569;
+  --kem-ink-soft: #64748B;
+  --kem-paper: #F8FAFC;
+  --kem-paper-warm: #F4F4F2;
+  --kem-footer-bg: #0C0D0D;
+  --kem-white: #FFFFFF;
+  --kem-border: #E2E8F0;
+  --kem-border-warm: #DFDFD9;
+  --kem-ok: #0F766E;
+  --kem-ok-bg: #CCFBF1;
+  --kem-danger: #B91C1C;
+  --kem-danger-bg: #FEE2E2;
+
+  --ease-weighted: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --nav-h: 74px;
+  --container-max: 1200px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  overscroll-behavior: none;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--kem-ink);
+  background: var(--kem-paper);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--kem-amber);
+  outline-offset: 2px;
+}
+
+.kem-container {
+  width: min(var(--container-max), calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* =========================================================================
+   SHADER BACKDROP LAYERS
+   ========================================================================= */
+.kem-shader-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.kem-shader-layer--light-paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(244, 244, 242, 0.62);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.kem-shader-canvas,
+.kem-shader-layer canvas,
+.shader-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* =========================================================================
+   PRELOADER (Hoc tinh than grids.obys.agency - bay muot ve dung logo Navbar)
+   ========================================================================= */
+.kem-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: all;
+}
+
+.kem-preloader-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--kem-navy);
+  transition: opacity 1.25s var(--ease-weighted), transform 1.35s var(--ease-weighted);
+}
+
+.kem-preloader--fly .kem-preloader-backdrop {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.kem-preloader--fly {
+  pointer-events: none;
+}
+
+.kem-preloader-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kem-preloader-flight {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+
+.kem-preloader-logo-inner {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: kemPreloaderEnter 0.78s var(--ease-weighted) both;
+}
+
+.kem-preloader-ring {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 1px solid rgba(248, 250, 252, 0.28);
+  animation: kemPreloaderRing 1.05s var(--ease-weighted) forwards;
+  pointer-events: none;
+}
+
+.kem-preloader--fly .kem-preloader-ring {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.kem-preloader-aura {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.32) 0%, rgba(248, 250, 252, 0.1) 44%, transparent 72%);
+  filter: blur(20px);
+  opacity: 0.95;
+  transition: opacity 0.5s var(--ease-weighted), transform 0.65s var(--ease-weighted);
+  pointer-events: none;
+}
+
+.kem-preloader--fly .kem-preloader-aura {
+  opacity: 0;
+  transform: scale(1.7);
+}
+
+.kem-preloader-logo {
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 12px 32px rgba(9, 18, 43, 0.35));
+}
+
+@keyframes kemPreloaderEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(18px);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0px);
+  }
+}
+
+@keyframes kemPreloaderRing {
+  0% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  45% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+/* =========================================================================
+   NAVIGATION BAR
+   ========================================================================= */
+.kem-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-h);
+  z-index: 500;
+  transition:
+    background-color 0.45s var(--ease-weighted),
+    border-color 0.45s var(--ease-weighted),
+    box-shadow 0.45s var(--ease-weighted),
+    color 0.35s var(--ease-weighted);
+}
+
+.kem-nav--dark {
+  background: rgba(11, 19, 44, 0.22);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(248, 250, 252, 0.12);
+  color: var(--kem-paper);
+}
+
+.kem-nav--light {
+  background: rgba(248, 250, 252, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--kem-border);
+  color: var(--kem-ink);
+}
+
+.kem-nav--scrolled.kem-nav--light {
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+}
+
+.kem-nav-inner {
+  width: min(var(--container-max), calc(100% - 48px));
+  height: 100%;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.kem-nav-brand {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 2px;
+  transition: transform 0.3s var(--ease-weighted);
+}
+
+.kem-nav-brand:hover {
+  transform: translateY(-1px);
+}
+
+.kem-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.kem-nav-link {
+  position: relative;
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 6px 2px;
+  opacity: 0.88;
+  transition: opacity 0.3s var(--ease-weighted), transform 0.3s var(--ease-weighted);
+}
+
+.kem-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--kem-amber);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-weighted);
+}
+
+.kem-nav-link:hover {
+  opacity: 1;
+}
+
+.kem-nav-link:hover::after,
+.kem-nav-link.is-current::after {
+  transform: scaleX(1);
+}
+
+.kem-nav-link.is-current {
+  opacity: 1;
+  font-weight: 700;
+}
+
+/* Muc dac biet: "Day o [kem]" voi khung vien & mau vien noi bat */
+.kem-nav-teach-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1.5px solid var(--kem-amber);
+  background: rgba(245, 158, 11, 0.09);
+  color: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.32s var(--ease-weighted),
+    background-color 0.32s var(--ease-weighted),
+    box-shadow 0.32s var(--ease-weighted);
+}
+
+.kem-nav-teach-pill:hover {
+  transform: translateY(-2px);
+  background: rgba(245, 158, 11, 0.2);
+  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.22);
+}
+
+.kem-nav-teach-pill:active {
+  transform: scale(0.98);
+}
+
+.kem-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Nut ten nguoi dung + dropdown menu sau khi dang nhap */
+.kem-user-menu-wrap {
+  position: relative;
+}
+
+.kem-nav-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease-weighted), background-color 0.3s var(--ease-weighted), border-color 0.3s;
+}
+
+.kem-nav--light .kem-nav-profile-btn {
+  background: var(--kem-white);
+  border-color: var(--kem-border);
+}
+
+.kem-nav-profile-btn:hover,
+.kem-user-menu-wrap.is-open .kem-nav-profile-btn {
+  transform: translateY(-1px);
+  border-color: var(--kem-amber);
+}
+
+.kem-nav-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--kem-navy);
+  color: var(--kem-paper);
+  font-size: 0.74rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid rgba(245, 158, 11, 0.65);
+}
+
+.kem-nav-user-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kem-nav-user-caret {
+  opacity: 0.7;
+  transition: transform 0.3s var(--ease-weighted);
+}
+
+.kem-user-menu-wrap.is-open .kem-nav-user-caret {
+  transform: rotate(180deg);
+}
+
+.kem-user-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 210px;
+  background: var(--kem-white);
+  color: var(--kem-ink);
+  border: 1px solid var(--kem-border);
+  border-radius: 16px;
+  padding: 6px;
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.16);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px) scale(0.98);
+  transform-origin: top right;
+  transition:
+    opacity 0.25s var(--ease-weighted),
+    transform 0.32s var(--ease-weighted),
+    visibility 0.25s;
+  z-index: 600;
+}
+
+.kem-user-menu-wrap.is-open .kem-user-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.kem-user-dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--kem-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-weighted);
+}
+
+.kem-user-dropdown-item:hover {
+  background: #EFF4FF;
+  color: var(--kem-navy);
+  transform: translateX(2px);
+}
+
+.kem-user-dropdown-item--danger {
+  color: var(--kem-danger);
+}
+
+.kem-user-dropdown-item--danger:hover {
+  background: var(--kem-danger-bg);
+  color: var(--kem-danger);
+}
+
+.kem-user-dropdown-divider {
+  height: 1px;
+  background: var(--kem-border);
+  margin: 6px 8px;
+}
+
+.kem-back-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-bottom: 14px;
+  color: var(--kem-navy);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kem-edit-title {
+  margin: 0 0 6px;
+  font-size: 1.5rem;
+}
+
+.kem-nav-mobile-toggle {
+  display: none;
+  background: none;
+  border: 1px solid currentColor;
+  border-radius: 10px;
+  color: inherit;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Mobile drawer */
+.kem-mobile-drawer {
+  position: fixed;
+  top: var(--nav-h);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(248, 250, 252, 0.97);
+  backdrop-filter: blur(18px);
+  color: var(--kem-ink);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-12px);
+  transition: opacity 0.35s var(--ease-weighted), transform 0.45s var(--ease-weighted), visibility 0.35s;
+}
+
+.kem-mobile-drawer.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.kem-mobile-drawer-content {
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.kem-mobile-link {
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--kem-border);
+  text-align: left;
+  padding: 16px 4px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--kem-ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.kem-mobile-link--teach {
+  color: var(--kem-navy);
+}
+
+.kem-mobile-auth {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* =========================================================================
+   BUTTON SYSTEM (Moi nut deu co hieu ung thay doi tinh te khi hover/active)
+   ========================================================================= */
+.kem-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.32s var(--ease-weighted),
+    background-color 0.3s var(--ease-weighted),
+    border-color 0.3s var(--ease-weighted),
+    color 0.3s var(--ease-weighted),
+    box-shadow 0.35s var(--ease-weighted);
+}
+
+.kem-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.kem-btn:active:not(:disabled) {
+  transform: scale(0.98) translateY(0);
+}
+
+.kem-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.kem-btn--full {
+  width: 100%;
+}
+
+.kem-btn--lg {
+  padding: 13px 22px;
+  font-size: 1rem;
+}
+
+.kem-btn--sm {
+  padding: 7px 12px;
+  font-size: 0.85rem;
+  border-radius: 10px;
+}
+
+.kem-btn--navy {
+  background: var(--kem-navy);
+  color: var(--kem-paper);
+}
+
+.kem-btn--navy:hover:not(:disabled) {
+  background: var(--kem-navy-hover);
+  box-shadow: 0 10px 24px rgba(30, 58, 138, 0.24);
+}
+
+.kem-btn--ghost-nav {
+  background: transparent;
+  color: inherit;
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+.kem-btn--ghost-nav:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: currentColor;
+}
+
+.kem-nav--light .kem-btn--ghost-nav:hover {
+  background: var(--kem-paper-warm);
+}
+
+.kem-btn--primary-nav {
+  background: var(--kem-paper);
+  color: var(--kem-navy);
+}
+
+.kem-btn--primary-nav:hover {
+  background: var(--kem-white);
+  box-shadow: 0 8px 22px rgba(248, 250, 252, 0.22);
+}
+
+.kem-nav--light .kem-btn--primary-nav {
+  background: var(--kem-navy);
+  color: var(--kem-paper);
+}
+
+.kem-nav--light .kem-btn--primary-nav:hover {
+  background: var(--kem-navy-hover);
+  box-shadow: 0 8px 20px rgba(30, 58, 138, 0.24);
+}
+
+.kem-btn--outline-dark {
+  background: var(--kem-white);
+  color: var(--kem-ink);
+  border-color: var(--kem-border);
+}
+
+.kem-btn--outline-dark:hover:not(:disabled) {
+  border-color: var(--kem-navy);
+  color: var(--kem-navy);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+.kem-btn--outline-amber {
+  background: #FFFBEB;
+  color: var(--kem-amber-text);
+  border-color: #FCD34D;
+}
+
+.kem-btn--outline-amber:hover {
+  background: var(--kem-amber-soft);
+}
+
+.kem-btn--danger-ghost {
+  background: transparent;
+  color: var(--kem-danger);
+  border-color: rgba(185, 28, 28, 0.22);
+}
+
+.kem-btn--danger-ghost:hover {
+  background: var(--kem-danger-bg);
+}
+
+/* =========================================================================
+   HERO SECTION - TOI GIAN, SHADERS AN TUONG, NUT TACH 2 BEN
+   ========================================================================= */
+.kem-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--nav-h) + 32px) 24px 80px;
+  color: var(--kem-paper);
+  background: var(--kem-navy-deep);
+  overflow: hidden;
+}
+
+.kem-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 44px;
+}
+
+.kem-hero-slogan {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.kem-hero-slogan-logo {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.kem-quote-mark {
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 6vw, 4.4rem);
+  line-height: 0.85;
+  color: rgba(245, 158, 11, 0.9);
+  user-select: none;
+}
+
+.kem-hero-wordmark {
+  height: clamp(64px, 11vw, 108px) !important;
+  filter: drop-shadow(0 16px 38px rgba(7, 13, 31, 0.4));
+}
+
+.kem-hero-slogan-rest {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3.6vw, 2.75rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: rgba(248, 250, 252, 0.94);
+}
+
+.kem-hero-cta-stage {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.kem-hero-start-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px 14px 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 250, 252, 0.35);
+  background: rgba(248, 250, 252, 0.96);
+  color: var(--kem-navy-deep);
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 20px 44px rgba(7, 13, 31, 0.35);
+  transition:
+    transform 0.4s var(--ease-weighted),
+    box-shadow 0.4s var(--ease-weighted),
+    background-color 0.35s var(--ease-weighted);
+}
+
+.kem-hero-start-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  background: var(--kem-white);
+  box-shadow: 0 24px 52px rgba(245, 158, 11, 0.25);
+}
+
+.kem-hero-start-btn:hover .kem-btn-arrow-badge {
+  transform: translateX(3px);
+  background: var(--kem-amber);
+  color: var(--kem-ink);
+}
+
+.kem-hero-start-btn:active {
+  transform: scale(0.98);
+}
+
+.kem-serif-inline {
+  font-family: var(--font-serif);
+  font-size: 1.2em;
+  font-weight: 600;
+  color: var(--kem-navy);
+}
+
+.kem-btn-arrow-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--kem-navy);
+  color: var(--kem-paper);
+  display: grid;
+  place-items: center;
+  transition: transform 0.35s var(--ease-weighted), background-color 0.35s var(--ease-weighted);
+}
+
+/* 2 nut tach ra 2 ben sau khi bam Bat dau "kem" */
+.kem-hero-split-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.kem-hero-role-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 24px;
+  border-radius: 999px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.38s var(--ease-weighted),
+    background-color 0.32s var(--ease-weighted),
+    border-color 0.32s var(--ease-weighted),
+    box-shadow 0.38s var(--ease-weighted);
+}
+
+.kem-hero-role-btn--left {
+  background: var(--kem-paper);
+  color: var(--kem-navy-deep);
+  border: 1px solid rgba(248, 250, 252, 0.9);
+  animation: splitSlideLeft 0.52s var(--ease-weighted) forwards;
+}
+
+.kem-hero-role-btn--left:hover {
+  transform: translateY(-3px);
+  background: var(--kem-white);
+  box-shadow: 0 18px 38px rgba(9, 18, 43, 0.35);
+}
+
+.kem-hero-role-btn--right {
+  background: rgba(15, 23, 42, 0.42);
+  color: var(--kem-paper);
+  border: 1.5px solid var(--kem-amber);
+  backdrop-filter: blur(10px);
+  animation: splitSlideRight 0.52s var(--ease-weighted) forwards;
+}
+
+.kem-hero-role-btn--right:hover {
+  transform: translateY(-3px);
+  background: rgba(30, 58, 138, 0.62);
+  box-shadow: 0 18px 38px rgba(245, 158, 11, 0.24);
+}
+
+.kem-hero-role-btn:hover .kem-role-arrow {
+  transform: translateX(4px);
+}
+
+.kem-role-arrow {
+  transition: transform 0.3s var(--ease-weighted);
+}
+
+@keyframes splitSlideLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(28px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes splitSlideRight {
+  0% {
+    opacity: 0;
+    transform: translateX(-28px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.kem-hero-scroll-cue {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  background: none;
+  border: none;
+  color: rgba(248, 250, 252, 0.72);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.3s var(--ease-weighted);
+}
+
+.kem-hero-scroll-cue:hover {
+  color: var(--kem-white);
+  transform: translateX(-50%) translateY(3px);
+}
+
+/* Organic wave dividers (ellipsus & b-egg inspired) */
+.kem-wave-divider {
+  line-height: 0;
+  overflow: hidden;
+}
+
+.kem-wave-divider svg {
+  display: block;
+  width: 100%;
+  height: clamp(44px, 6vw, 84px);
+}
+
+.kem-wave-divider.is-flipped svg {
+  transform: scaleX(-1);
+}
+
+/* =========================================================================
+   SCROLL REVEAL UTILITY
+   ========================================================================= */
+.kem-reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.7s var(--ease-weighted),
+    transform 0.75s var(--ease-weighted);
+}
+
+.kem-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================================
+   EDITORIAL TYPOGRAPHY HELPERS
+   ========================================================================= */
+.kem-kicker {
+  margin: 0 0 12px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--kem-ink-soft);
+}
+
+.kem-kicker--navy {
+  color: var(--kem-navy);
+}
+
+.kem-kicker--amber {
+  color: var(--kem-amber);
+}
+
+.kem-display-heading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--kem-ink);
+  max-width: 680px;
+  text-wrap: balance;
+}
+
+.kem-display-heading--light {
+  color: var(--kem-paper);
+}
+
+.kem-lead-copy {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--kem-ink-muted);
+  max-width: 540px;
+  text-wrap: pretty;
+}
+
+.kem-lead-copy--light {
+  color: rgba(248, 250, 252, 0.8);
+}
+
+/* =========================================================================
+   PHAN 2: STORY & WORD-BY-WORD TAGLINE REVEAL
+   ========================================================================= */
+.kem-story-section {
+  position: relative;
+  padding: 96px 0 112px;
+  background: var(--kem-paper-warm);
+  overflow: hidden;
+}
+
+.kem-story-content {
+  position: relative;
+  z-index: 2;
+}
+
+.kem-section-header {
+  margin-bottom: 56px;
+}
+
+.kem-pain-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 96px;
+}
+
+.kem-pain-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--kem-border-warm);
+  border-radius: 20px;
+  padding: 32px 28px;
+  transition: transform 0.4s var(--ease-weighted), box-shadow 0.4s var(--ease-weighted);
+}
+
+.kem-pain-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+}
+
+.kem-pain-num {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--kem-navy);
+  margin-bottom: 16px;
+}
+
+.kem-pain-card h3 {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--kem-ink);
+}
+
+.kem-pain-card p {
+  margin: 0;
+  color: var(--kem-ink-muted);
+  font-size: 0.95rem;
+}
+
+.kem-tagline-reveal-block {
+  max-width: 820px;
+  margin-inline: auto;
+  text-align: center;
+  padding: 40px 0 12px;
+}
+
+.kem-tagline-label {
+  margin: 0 0 24px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--kem-navy);
+}
+
+.kem-tagline-reveal-text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3.2vw, 2.55rem);
+  line-height: 1.38;
+  font-weight: 400;
+  color: var(--kem-ink);
+}
+
+.kem-reveal-word {
+  opacity: 0.24;
+  transition: opacity 0.45s var(--ease-weighted);
+}
+
+.kem-reveal-word.is-lit {
+  opacity: 1;
+}
+
+/* =========================================================================
+   PHAN 3: LAYOUT RIENG 1 - NGUOI HOC
+   ========================================================================= */
+.kem-student-section {
+  background: var(--kem-paper);
+  padding: 96px 0 112px;
+}
+
+.kem-split-intro {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: end;
+  margin-bottom: 64px;
+}
+
+.kem-formats-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  align-items: stretch;
+  gap: 24px;
+  margin-bottom: 80px;
+}
+
+.kem-format-card {
+  height: 100%;
+  background: var(--kem-white);
+  border: 1px solid var(--kem-border);
+  border-radius: 22px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.4s var(--ease-weighted), box-shadow 0.4s var(--ease-weighted), border-color 0.3s;
+}
+
+.kem-format-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(30, 58, 138, 0.35);
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.07);
+}
+
+.kem-format-card--featured {
+  background: #F1F5FE;
+  border-color: rgba(30, 58, 138, 0.22);
+}
+
+.kem-format-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: var(--kem-white);
+  color: var(--kem-navy);
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--kem-border);
+  margin-bottom: 6px;
+}
+
+.kem-format-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--kem-navy);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.kem-format-card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.kem-format-card p {
+  margin: 0;
+  color: var(--kem-ink-muted);
+  font-size: 0.94rem;
+  flex: 1;
+}
+
+.kem-format-meta {
+  padding-top: 16px;
+  margin-top: 8px;
+  border-top: 1px solid var(--kem-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: var(--kem-ink-soft);
+}
+
+.kem-format-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Quy trinh 3 buoc */
+.kem-steps-band {
+  margin-bottom: 84px;
+  padding: 48px 40px;
+  border-radius: 26px;
+  background: var(--kem-paper-warm);
+  border: 1px solid var(--kem-border-warm);
+}
+
+.kem-steps-header {
+  margin-bottom: 36px;
+}
+
+.kem-steps-header h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 500;
+}
+
+.kem-steps-header p {
+  margin: 0;
+  color: var(--kem-ink-muted);
+}
+
+.kem-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.kem-step-index {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--kem-navy);
+  margin-bottom: 14px;
+}
+
+.kem-step-item h4 {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.kem-step-item p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--kem-ink-muted);
+}
+
+/* Khoi cam ket an toan co FlowingGradient Shader */
+.kem-safety-showcase {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  color: var(--kem-paper);
+  padding: 56px 48px;
+}
+
+.kem-safety-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.kem-safety-head {
+  max-width: 580px;
+  margin-bottom: 40px;
+}
+
+.kem-safety-head h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  font-weight: 500;
+}
+
+.kem-safety-head p {
+  margin: 0;
+  color: rgba(248, 250, 252, 0.82);
+}
+
+.kem-safety-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.kem-safety-card {
+  background: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(248, 250, 252, 0.16);
+  border-radius: 20px;
+  padding: 28px 24px;
+  transition: transform 0.35s var(--ease-weighted), border-color 0.3s;
+}
+
+.kem-safety-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245, 158, 11, 0.55);
+}
+
+.kem-safety-icon {
+  color: var(--kem-amber);
+  margin-bottom: 14px;
+}
+
+.kem-safety-card h4 {
+  margin: 0 0 10px;
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.kem-safety-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: rgba(248, 250, 252, 0.8);
+}
+
+/* =========================================================================
+   PHAN 4: LAYOUT RIENG 2 - NGUOI HUONG DAN (Satin + Aurora Shader)
+   ========================================================================= */
+.kem-tutor-section {
+  position: relative;
+  padding: 108px 0 116px;
+  color: var(--kem-paper);
+  background: #101E4A;
+  overflow: hidden;
+}
+
+.kem-tutor-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.kem-tutor-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.kem-tutor-benefits {
+  list-style: none;
+  margin: 36px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.kem-tutor-benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.kem-tutor-benefits svg {
+  color: var(--kem-amber);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.kem-tutor-benefits strong {
+  display: block;
+  font-size: 1.02rem;
+  margin-bottom: 3px;
+}
+
+.kem-tutor-benefits span {
+  font-size: 0.92rem;
+  color: rgba(248, 250, 252, 0.78);
+}
+
+/* Bang mo phong bac hoa hong tuong tac */
+.kem-tier-simulator {
+  background: rgba(11, 19, 44, 0.62);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(248, 250, 252, 0.18);
+  border-radius: 26px;
+  padding: 36px 32px;
+  box-shadow: 0 28px 64px rgba(7, 13, 31, 0.45);
+}
+
+.kem-tier-sim-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.kem-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.55);
+  color: #FDE68A;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.kem-sim-note {
+  font-size: 0.8rem;
+  color: rgba(248, 250, 252, 0.65);
+}
+
+.kem-tier-metric-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.kem-tier-metric {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(248, 250, 252, 0.12);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.kem-tier-metric span {
+  display: block;
+  font-size: 0.82rem;
+  color: rgba(248, 250, 252, 0.72);
+  margin-bottom: 6px;
+}
+
+.kem-tier-metric strong {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  color: var(--kem-paper);
+}
+
+.kem-tier-metric--muted strong {
+  color: #FDE68A;
+}
+
+.kem-tier-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.kem-slider-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kem-slider-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.kem-slider-top strong {
+  font-family: var(--font-mono);
+  color: #FDE68A;
+}
+
+.kem-slider-field input[type='range'] {
+  width: 100%;
+  accent-color: var(--kem-amber);
+  cursor: pointer;
+}
+
+.kem-tier-calc-box {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: rgba(30, 58, 138, 0.48);
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+
+.kem-tier-calc-box strong {
+  font-family: var(--font-mono);
+  color: var(--kem-white);
+  font-size: 1rem;
+}
+
+/* =========================================================================
+   PHAN 5: DUAL CTA FINALE (MeshGradient + Strands + CursorTrail Shader)
+   ========================================================================= */
+.kem-dual-cta-section {
+  position: relative;
+  padding: 108px 0 116px;
+  background: #0C1637;
+  color: var(--kem-paper);
+  overflow: hidden;
+}
+
+.kem-dual-cta-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.kem-dual-cta-title {
+  margin: 0 auto 48px;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 500;
+  max-width: 680px;
+  line-height: 1.15;
+}
+
+.kem-dual-cta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  text-align: left;
+}
+
+.kem-dual-card {
+  border-radius: 26px;
+  padding: 36px 32px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+  transition:
+    transform 0.42s var(--ease-weighted),
+    box-shadow 0.42s var(--ease-weighted),
+    border-color 0.35s var(--ease-weighted);
+}
+
+.kem-dual-card--student {
+  background: rgba(248, 250, 252, 0.96);
+  color: var(--kem-ink);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.kem-dual-card--tutor {
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(16px);
+  color: var(--kem-paper);
+  border: 1.5px solid rgba(245, 158, 11, 0.65);
+}
+
+.kem-dual-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 60px rgba(7, 13, 31, 0.4);
+}
+
+.kem-dual-card:hover .kem-dual-arrow {
+  transform: translate(3px, -3px);
+}
+
+.kem-dual-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.kem-dual-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(30, 58, 138, 0.1);
+  color: var(--kem-navy);
+}
+
+.kem-dual-pill--amber {
+  background: rgba(245, 158, 11, 0.18);
+  color: #FDE68A;
+}
+
+.kem-dual-arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(30, 58, 138, 0.1);
+  color: var(--kem-navy);
+  transition: transform 0.35s var(--ease-weighted);
+}
+
+.kem-dual-card--tutor .kem-dual-arrow {
+  background: rgba(245, 158, 11, 0.2);
+  color: #FDE68A;
+}
+
+.kem-dual-card h3 {
+  margin: 6px 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 500;
+}
+
+.kem-dual-card p {
+  margin: 0;
+  font-size: 0.96rem;
+  opacity: 0.84;
+}
+
+/* =========================================================================
+   PHAN 6: FAQ (Accordion muot)
+   ========================================================================= */
+.kem-faq-section {
+  background: var(--kem-paper-warm);
+  padding: 96px 0 112px;
+}
+
+.kem-faq-container {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.kem-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kem-faq-item {
+  background: var(--kem-white);
+  border: 1px solid var(--kem-border-warm);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.35s var(--ease-weighted);
+}
+
+.kem-faq-item.is-open {
+  border-color: rgba(30, 58, 138, 0.35);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+}
+
+.kem-faq-trigger {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--kem-ink);
+  cursor: pointer;
+}
+
+.kem-faq-caret {
+  flex-shrink: 0;
+  color: var(--kem-navy);
+  transition: transform 0.35s var(--ease-weighted);
+}
+
+.kem-faq-item.is-open .kem-faq-caret {
+  transform: rotate(180deg);
+}
+
+.kem-faq-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.42s var(--ease-weighted);
+}
+
+.kem-faq-item.is-open .kem-faq-panel {
+  max-height: 320px;
+}
+
+.kem-faq-panel p {
+  margin: 0;
+  padding: 0 24px 22px;
+  color: var(--kem-ink-muted);
+  font-size: 0.95rem;
+  line-height: 1.68;
+}
+
+/* =========================================================================
+   PHAN 7: FOOTER PHONG CACH BIEN TAP (ELLIPSUS-INSPIRED)
+   ========================================================================= */
+.kem-footer {
+  background: var(--kem-footer-bg);
+  color: #FBFBF9;
+  padding: 88px 0 52px;
+}
+
+.kem-footer-upper {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  gap: 64px;
+  padding-bottom: 64px;
+  border-bottom: 1px solid rgba(251, 251, 249, 0.12);
+}
+
+.kem-footer-brand {
+  display: inline-block;
+  margin-bottom: 28px;
+}
+
+.kem-footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kem-footer-links button {
+  background: none;
+  border: none;
+  padding: 2px 0;
+  color: rgba(251, 251, 249, 0.78);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: color 0.25s ease, transform 0.25s var(--ease-weighted);
+}
+
+.kem-footer-links button:hover {
+  color: var(--kem-white);
+  transform: translateX(4px);
+}
+
+.kem-footer-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.kem-footer-quote {
+  margin: 0 0 20px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.8vw, 2.3rem);
+  font-weight: 400;
+  line-height: 1.32;
+  color: #FBFBF9;
+}
+
+.kem-footer-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--kem-amber);
+  margin-left: 8px;
+  vertical-align: middle;
+  animation: kemBlink 1.1s steps(2, start) infinite;
+}
+
+@keyframes kemBlink {
+  to {
+    opacity: 0;
+  }
+}
+
+.kem-footer-quote-sub {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: rgba(251, 251, 249, 0.68);
+}
+
+.kem-footer-bottom {
+  padding-top: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.kem-footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.kem-footer-socials a {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(251, 251, 249, 0.16);
+  display: grid;
+  place-items: center;
+  color: rgba(251, 251, 249, 0.85);
+  transition:
+    transform 0.3s var(--ease-weighted),
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.kem-footer-socials a:hover {
+  transform: translateY(-2px);
+  background: rgba(251, 251, 249, 0.12);
+  border-color: var(--kem-amber);
+  color: var(--kem-white);
+}
+
+.kem-footer-legal {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.kem-footer-legal button {
+  background: none;
+  border: none;
+  padding: 0;
+  color: rgba(251, 251, 249, 0.78);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.kem-footer-legal button:hover {
+  color: var(--kem-amber);
+}
+
+.kem-footer-city {
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: rgba(251, 251, 249, 0.5);
+}
+
+/* =========================================================================
+   AUTH PAGE (Dang nhap / Dang ky)
+   ========================================================================= */
+.kem-auth-page {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+}
+
+.kem-auth-visual {
+  position: relative;
+  color: var(--kem-paper);
+  background: var(--kem-navy);
+  padding: 32px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.kem-auth-visual-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.kem-auth-back-link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--kem-paper);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease-weighted), background-color 0.3s;
+}
+
+.kem-auth-back-link:hover {
+  transform: translateX(-3px);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.kem-auth-brand-block {
+  max-width: 420px;
+}
+
+.kem-auth-brand-block h2 {
+  margin: 20px 0 12px;
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 400;
+}
+
+.kem-auth-brand-block p {
+  margin: 0;
+  color: rgba(248, 250, 252, 0.82);
+}
+
+.kem-auth-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: rgba(248, 250, 252, 0.86);
+}
+
+.kem-auth-pillars span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kem-auth-form-pane {
+  background: var(--kem-paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+}
+
+.kem-auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--kem-white);
+  border: 1px solid var(--kem-border);
+  border-radius: 24px;
+  padding: 36px 32px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06);
+}
+
+.kem-auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--kem-paper-warm);
+  padding: 4px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+.kem-auth-tabs button {
+  background: none;
+  border: none;
+  padding: 10px;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--kem-ink-muted);
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s, box-shadow 0.25s;
+}
+
+.kem-auth-tabs button.is-active {
+  background: var(--kem-white);
+  color: var(--kem-navy);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+.kem-auth-card h1 {
+  margin: 0 0 6px;
+  font-size: 1.55rem;
+}
+
+.kem-auth-subtitle {
+  margin: 0 0 22px;
+  font-size: 0.92rem;
+  color: var(--kem-ink-muted);
+}
+
+.kem-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.kem-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--kem-ink);
+}
+
+.kem-field input,
+.kem-field select,
+.kem-field textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--kem-border);
+  border-radius: 12px;
+  font-size: 0.94rem;
+  background: var(--kem-white);
+  color: var(--kem-ink);
+  transition: border-color 0.25s ease;
+}
+
+.kem-field input:focus,
+.kem-field select:focus,
+.kem-field textarea:focus {
+  border-color: var(--kem-navy);
+}
+
+.kem-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.kem-input-wrap svg {
+  position: absolute;
+  left: 13px;
+  color: var(--kem-ink-soft);
+  pointer-events: none;
+}
+
+.kem-input-wrap input {
+  padding-left: 40px;
+}
+
+.kem-role-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.kem-role-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--kem-border);
+  background: var(--kem-white);
+  font-weight: 600;
+  color: var(--kem-ink-muted);
+  cursor: pointer;
+  transition: border-color 0.25s, background-color 0.25s, color 0.25s, transform 0.25s var(--ease-weighted);
+}
+
+.kem-role-option:hover {
+  transform: translateY(-1px);
+  border-color: var(--kem-navy);
+}
+
+.kem-role-option.is-selected {
+  border-color: var(--kem-navy);
+  background: #EFF4FF;
+  color: var(--kem-navy);
+}
+
+.kem-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 0.86rem;
+  margin-bottom: 16px;
+}
+
+.kem-alert svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.kem-alert--warn {
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  color: #92400E;
+}
+
+.kem-alert--error {
+  background: var(--kem-danger-bg);
+  border: 1px solid #FCA5A5;
+  color: var(--kem-danger);
+}
+
+.kem-alert--success {
+  background: var(--kem-ok-bg);
+  border: 1px solid #99F6E4;
+  color: var(--kem-ok);
+}
+
+/* =========================================================================
+   PROFILE PAGE
+   ========================================================================= */
+.kem-profile-page,
+.kem-platform-gate {
+  min-height: 100svh;
+  padding: calc(var(--nav-h) + 48px) 24px 64px;
+  background: var(--kem-paper);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.kem-profile-card,
+.kem-platform-gate-card {
+  width: 100%;
+  max-width: 600px;
+  background: var(--kem-white);
+  border: 1px solid var(--kem-border);
+  border-radius: 24px;
+  padding: 36px 32px;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.05);
+}
+
+.kem-platform-gate-card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.kem-gate-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.kem-profile-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.kem-profile-avatar-lg {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--kem-navy);
+  color: var(--kem-paper);
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--kem-amber);
+  flex-shrink: 0;
+}
+
+.kem-profile-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #EFF4FF;
+  color: var(--kem-navy);
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.kem-profile-header h1 {
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+}
+
+.kem-profile-email {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--kem-ink-muted);
+  font-size: 0.92rem;
+}
+
+.kem-profile-details {
+  border-top: 1px solid var(--kem-border);
+  border-bottom: 1px solid var(--kem-border);
+  padding: 18px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.kem-profile-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.kem-profile-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--kem-ink-muted);
+}
+
+.kem-profile-row code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  background: var(--kem-paper-warm);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.kem-text-ok {
+  color: var(--kem-ok);
+}
+
+.kem-profile-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* =========================================================================
+   PLATFORM WORKSPACE (Gon gang, sach se, nen #F8FAFC)
+   ========================================================================= */
+.kem-platform {
+  min-height: 100svh;
+  padding-top: var(--nav-h);
+  padding-bottom: 80px;
+  background: var(--kem-paper);
+}
+
+.kem-platform-topbar {
+  background: var(--kem-white);
+  border-bottom: 1px solid var(--kem-border);
+  padding: 28px 0 20px;
+}
+
+.kem-platform-topbar-inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.kem-platform-role-pill {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--kem-navy);
+  margin-bottom: 6px;
+}
+
+.kem-platform-topbar h1 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  font-weight: 700;
+}
+
+.kem-platform-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.kem-platform-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--kem-border);
+  background: var(--kem-paper);
+  color: var(--kem-ink-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s var(--ease-weighted);
+}
+
+.kem-platform-tabs button:hover {
+  border-color: var(--kem-navy);
+  color: var(--kem-navy);
+}
+
+.kem-platform-tabs button.is-active {
+  background: var(--kem-navy);
+  border-color: var(--kem-navy);
+  color: var(--kem-paper);
+}
+
+.kem-platform-body {
+  padding-top: 28px;
+}
+
+.kem-demo-data-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #EFF4FF;
+  border: 1px solid rgba(30, 58, 138, 0.18);
+  color: var(--kem-navy);
+  font-size: 0.88rem;
+  margin-bottom: 20px;
+}
+
+.kem-demo-data-banner svg {
+  flex-shrink: 0;
+}
+
+/* Bo loc 7 tieu chi (izasu-inspired top bar) */
+.kem-filter-bar {
+  background: var(--kem-white);
+  border: 1px solid var(--kem-border);
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.03);
+}
+
+.kem-filter-bar--compact {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.kem-filter-row-primary {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.kem-filter-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 12px;
+  border: 1px solid var(--kem-border);
+  border-radius: 12px;
+  background: var(--kem-paper);
+}
+
+.kem-filter-cell span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--kem-ink-soft);
+}
+
+.kem-filter-cell select {
+  border: none;
+  background: transparent;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--kem-ink);
+  cursor: pointer;
+  padding: 0;
+}
+
+.kem-filter-row-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.kem-filter-inline-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.kem-filter-inline-group select {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--kem-border);
+  background: var(--kem-white);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--kem-ink);
+  cursor: pointer;
+}
+
+.kem-filter-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--kem-border);
+  background: var(--kem-paper);
+  min-width: 260px;
+  flex: 1;
+  max-width: 380px;
+}
+
+.kem-filter-search-box input {
+  border: none;
+  background: transparent;
+  width: 100%;
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.kem-clear-filter {
+  background: none;
+  border: none;
+  color: var(--kem-navy);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.kem-results-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--kem-ink-muted);
+  margin-bottom: 16px;
+}
+
+/* The Nguoi huong dan 2 cot */
+.kem-tutor-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.kem-tutor-card {
+  background: var(--kem-white);
+  border: 1px solid var(--kem-border);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.35s var(--ease-weighted), box-shadow 0.35s var(--ease-weighted), border-color 0.25s;
+}
+
+.kem-tutor-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(30, 58, 138, 0.32);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.06);
+}
+
+.kem-tutor-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.kem-tutor-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  color: var(--kem-paper);
+  font-weight: 700;
+  font-size: 1rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.kem-tutor-head-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.kem-tutor-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.kem-tutor-name-row h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.kem-verified-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--kem-ok-bg);
+  color: var(--kem-ok);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.kem-tutor-sub {
+  margin: 3px 0 8px;
+  font-size: 0.84rem;
+  color: var(--kem-ink-muted);
+}
+
+.kem-tutor-badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.kem-badge-tier,
+.kem-badge-gpa,
+.kem-badge-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.kem-badge-tier {
+  background: #FFFBEB;
+  color: var(--kem-amber-text);
+  border: 1px solid #FDE68A;
+}
+
+.kem-badge-gpa {
+  background: #EFF4FF;
+  color: var(--kem-navy);
+}
+
+.kem-badge-rating {
+  background: var(--kem-paper-warm);
+  color: var(--kem-ink);
+}
+
+.kem-badge-rating svg {
+  color: var(--kem-amber);
+}
+
+.kem-tutor-price-box {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.kem-tutor-price-box span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--kem-ink-soft);
+}
+
+.kem-tutor-price-box strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--kem-navy);
+}
+
+.kem-tutor-price-box small {
+  font-size: 0.7rem;
+  color: var(--kem-ink-soft);
+}
+
+.kem-tutor-subjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.kem-subject-chip {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--kem-paper);
+  border: 1px solid var(--kem-border);
+  font-size: 0.8rem;
+  color: var(--kem-ink);
+}
+
+.kem-subject-chip strong {
+  color: var(--kem-navy);
+}
+
+.kem-tutor-bio {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--kem-ink-muted);
+  flex: 1;
+}
+
+.kem-tutor-logistics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.82rem;
+  color: var(--kem-ink-soft);
+}
+
+.kem-tutor-logistics span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.kem-tutor-card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--kem-border);
+}
+
+/* =========================================================================
+   CALENDAR WITH HOVER POPOVER
+   ========================================================================= */
+.kem-calendar-card {
+  background: var(--kem-white);
+  border: 1px solid var(--kem-border);
+  border-radius: 22px;
+  padding: 28px;
+}
+
+.kem-calendar-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.kem-calendar-head h3 {
+  margin: 0 0 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.2rem;
+}
+
+.kem-calendar-head p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--kem-ink-muted);
+}
+
+.kem-calendar-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kem-calendar-nav button {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--kem-border);
+  background: var(--kem-paper);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.kem-calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.kem-calendar-weekday {
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--kem-ink-soft);
+  padding: 6px;
+}
+
+.kem-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.kem-calendar-cell {
+  position: relative;
+  min-height: 92px;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid var(--kem-border);
+  background: var(--kem-paper);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.25s, background-color 0.25s;
+}
+
+.kem-calendar-cell.is-empty {
+  background: transparent;
+  border-color: transparent;
+}
+
+.kem-calendar-cell.has-sessions {
+  background: #EFF4FF;
+  border-color: rgba(30, 58, 138, 0.35);
+  cursor: pointer;
+}
+
+.kem-calendar-cell.has-sessions:hover,
+.kem-calendar-cell.is-hovered {
+  border-color: var(--kem-navy);
+  background: #E2EBFF;
+  z-index: 20;
+}
+
+.kem-calendar-day-num {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--kem-ink);
+}
+
+.kem-calendar-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kem-calendar-mini-pill {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: var(--kem-navy);
+  color: var(--kem-paper);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kem-calendar-more {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--kem-navy);
+}
+
+.kem-calendar-popover {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 290px;
+  background: var(--kem-ink);
+  color: var(--kem-paper);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.32);
+  z-index: 60;
+  pointer-events: none;
+}
+
+.kem-calendar-popover-date {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #FDE68A;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(248, 250, 252, 0.14);
+}
+
+.kem-calendar-popover-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kem-popover-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.kem-popover-top strong {
+  font-size: 0.88rem;
+}
+
+.kem-status-chip {
+  font-size: 0.68rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.22);
+  color: #FDE68A;
+}
+
+.kem-popover-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: rgba(248, 250, 252, 0.84);
+}
+
+.kem-popover-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kem-sample-inline-tag {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.68rem;
+  color: rgba(248, 250, 252, 0.55);
+}
+
+/* =========================================================================
+   PANELS, BOOKINGS, ADMIN & MODALS
+   ========================================================================= */
+.kem-panel-card {
+  background: var(--kem-white);
+  border: 1px solid var(--kem-border);
+  border-radius: 20px;
+  padding: 26px;
+}
+
+.kem-panel-card h3 {
+  margin: 0 0 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.15rem;
+}
+
+.kem-panel-sub {
+  margin: 0 0 20px;
+  color: var(--kem-ink-muted);
+  font-size: 0.9rem;
+}
+
+.kem-tutor-dash-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.kem-tier-list,
+.kem-app-list,
+.kem-admin-list,
+.kem-bookings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kem-tier-row,
+.kem-app-item,
+.kem-admin-row,
+.kem-booking-card {
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--kem-border);
+  background: var(--kem-paper);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.kem-booking-card {
+  background: var(--kem-white);
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.kem-booking-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.kem-booking-top h3 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.kem-booking-meta {
+  margin: 4px 0;
+  font-size: 0.88rem;
+  color: var(--kem-ink-muted);
+}
+
+.kem-booking-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: #EFF4FF;
+  color: var(--kem-navy);
+}
+
+.kem-booking-status--completed,
+.kem-booking-status--approved {
+  background: var(--kem-ok-bg);
+  color: var(--kem-ok);
+}
+
+.kem-booking-status--refund_requested,
+.kem-booking-status--pending {
+  background: #FFFBEB;
+  color: var(--kem-amber-text);
+}
+
+.kem-booking-status--rejected {
+  background: var(--kem-danger-bg);
+  color: var(--kem-danger);
+}
+
+.kem-booking-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid var(--kem-border);
+}
+
+.kem-rate-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: var(--kem-ink-muted);
+}
+
+.kem-star-btn {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid #FCD34D;
+  background: #FFFBEB;
+  color: var(--kem-amber-text);
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.kem-rated-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--kem-amber-text);
+}
+
+.kem-tier-row span,
+.kem-app-item span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--kem-ink-muted);
+}
+
+.kem-tier-nums {
+  text-align: right;
+}
+
+.kem-tier-nums strong {
+  display: block;
+  color: var(--kem-navy);
+}
+
+.kem-tier-nums small {
+  color: var(--kem-ink-soft);
+}
+
+.kem-student-mgr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.kem-student-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kem-student-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.kem-student-card-top h4 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.kem-student-sub {
+  font-size: 0.84rem;
+  color: var(--kem-navy);
+  font-weight: 600;
+}
+
+.kem-student-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.84rem;
+  color: var(--kem-ink-muted);
+}
+
+.kem-student-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kem-student-note {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--kem-ink);
+  background: var(--kem-paper);
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+.kem-simple-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.kem-form-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.kem-form-3col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.kem-escrow-summary {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #EFF4FF;
+  border: 1px solid rgba(30, 58, 138, 0.2);
+}
+
+.kem-escrow-summary div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.kem-escrow-summary strong {
+  font-family: var(--font-mono);
+  color: var(--kem-navy);
+  font-size: 1.08rem;
+}
+
+.kem-escrow-summary small {
+  color: var(--kem-ink-muted);
+  font-size: 0.8rem;
+}
+
+.kem-empty-panel {
+  text-align: center;
+  padding: 56px 24px;
+  background: var(--kem-white);
+  border: 1px solid var(--kem-border);
+  border-radius: 20px;
+}
+
+.kem-empty-panel h3 {
+  margin: 0 0 8px;
+}
+
+.kem-empty-panel p {
+  margin: 0 0 20px;
+  color: var(--kem-ink-muted);
+}
+
+/* Modal & Chat Drawer */
+.kem-modal-overlay,
+.kem-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 800;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.kem-drawer-overlay {
+  justify-content: flex-end;
+  padding: 0;
+}
+
+.kem-modal-card {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--kem-white);
+  border-radius: 22px;
+  box-shadow: 0 28px 64px rgba(15, 23, 42, 0.28);
+}
+
+.kem-legal-modal {
+  max-width: 680px;
+}
+
+.kem-modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--kem-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kem-modal-title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kem-modal-header h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.kem-icon-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--kem-border);
+  background: var(--kem-paper);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.kem-modal-body {
+  padding: 22px 24px;
+}
+
+.kem-legal-body h4 {
+  margin: 18px 0 6px;
+  font-size: 1rem;
+  color: var(--kem-navy);
+}
+
+.kem-legal-body p {
+  margin: 0 0 10px;
+  font-size: 0.93rem;
+  color: var(--kem-ink-muted);
+}
+
+.kem-legal-lead {
+  font-weight: 600;
+  color: var(--kem-ink) !important;
+}
+
+.kem-modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--kem-border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Chat Drawer */
+.kem-chat-drawer {
+  width: min(420px, 100%);
+  height: 100%;
+  background: var(--kem-white);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -16px 0 40px rgba(15, 23, 42, 0.18);
+}
+
+.kem-chat-head {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--kem-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kem-chat-head h4 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.kem-chat-head p {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: var(--kem-ink-muted);
+}
+
+.kem-chat-safety-note {
+  padding: 10px 16px;
+  background: #FFFBEB;
+  border-bottom: 1px solid #FDE68A;
+  color: var(--kem-amber-text);
+  font-size: 0.78rem;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.kem-chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kem-chat-empty {
+  margin: auto;
+  text-align: center;
+  color: var(--kem-ink-muted);
+  font-size: 0.88rem;
+  max-width: 280px;
+}
+
+.kem-chat-bubble {
+  max-width: 82%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--kem-paper-warm);
+  align-self: flex-start;
+}
+
+.kem-chat-bubble.is-me {
+  background: var(--kem-navy);
+  color: var(--kem-paper);
+  align-self: flex-end;
+}
+
+.kem-chat-sender {
+  font-size: 0.72rem;
+  font-weight: 700;
+  opacity: 0.75;
+  margin-bottom: 3px;
+}
+
+.kem-chat-bubble p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.kem-chat-form {
+  padding: 14px 16px;
+  border-top: 1px solid var(--kem-border);
+  display: flex;
+  gap: 8px;
+}
+
+.kem-chat-form input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--kem-border);
+  font-size: 0.9rem;
+}
+
+.kem-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 900;
+  background: var(--kem-ink);
+  color: var(--kem-paper);
+  padding: 13px 18px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.3);
+}
+
+.kem-toast svg {
+  color: var(--kem-amber);
+}
+
+.kem-admin-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.kem-count-label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--kem-navy);
+}
+
+/* =========================================================================
+   RESPONSIVE (Kiem tra sach dep xuong den 390px)
+   ========================================================================= */
+@media (max-width: 1024px) {
+  .kem-pain-grid,
+  .kem-formats-grid,
+  .kem-steps-grid,
+  .kem-safety-cards,
+  .kem-tutor-grid,
+  .kem-faq-container,
+  .kem-tutor-dash-grid,
+  .kem-tutor-cards-grid,
+  .kem-student-mgr-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kem-split-intro,
+  .kem-dual-cta-grid,
+  .kem-footer-upper,
+  .kem-auth-page {
+    grid-template-columns: 1fr;
+  }
+
+  .kem-filter-row-primary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .kem-auth-visual {
+    padding: 32px 24px;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 820px) {
+  .kem-nav-links,
+  .kem-nav-actions {
+    display: none;
+  }
+
+  .kem-nav-mobile-toggle {
+    display: inline-flex;
+  }
+
+  .kem-calendar-cell {
+    min-height: 64px;
+    padding: 6px;
+  }
+
+  .kem-calendar-popover {
+    width: 240px;
+  }
+}
+
+@media (max-width: 560px) {
+  .kem-container,
+  .kem-nav-inner {
+    width: calc(100% - 32px);
+  }
+
+  .kem-filter-row-primary,
+  .kem-form-2col,
+  .kem-form-3col,
+  .kem-tutor-card-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .kem-safety-showcase,
+  .kem-steps-band,
+  .kem-tier-simulator {
+    padding: 32px 22px;
+  }
+
+  .kem-hero-role-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
